@@ -7,6 +7,9 @@ It allows easy switching between local development and production environments.
 
 import os
 from typing import Literal
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class Settings:
     """
@@ -32,10 +35,9 @@ class Settings:
     if ENVIRONMENT == "development":
         API_BASE_URL: str = "http://localhost:8000"
     else:
-        # TODO: Replace with your actual production URL when deploying
         API_BASE_URL: str = os.getenv(
             "API_BASE_URL", 
-            "https://your-api-domain.com"
+            "https://breast-cancer-model-api.onrender.com"
         )
     
     # API Endpoints - constructed from base URL
