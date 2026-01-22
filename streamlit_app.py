@@ -51,19 +51,19 @@ st.markdown("""
         padding: 2rem;
     }
     
-    /* Headers: use theme text color so they remain readable in dark mode */
+    /* Headers */
     h1 {
-        color: var(--text-color);
+        color: #2c3e50;
         padding-bottom: 1rem;
     }
     
     h2 {
-        color: var(--text-color);
+        color: #34495e;
         padding-top: 1rem;
     }
     
     h3 {
-        color: var(--text-color);
+        color: #7f8c8d;
     }
     
     /* Buttons */
@@ -79,25 +79,75 @@ st.markdown("""
         font-size: 2rem;
     }
     
-    /* Sidebar
-       Use Streamlit theme variables so text stays readable in both light/dark modes.
-       The previous hard-coded light background could make white text "disappear". */
+    /* Sidebar */
     [data-testid="stSidebar"] {
-        background-color: var(--secondary-background-color);
-        color: var(--text-color);
+        background-color: #f8f9fa;
+        color: #2c3e50;
     }
-
-    /* Ensure common sidebar text elements inherit the theme text color */
+    
+    /* Ensure all text elements in sidebar are visible with dark color */
     [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] li,
-    [data-testid="stSidebar"] span,
     [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] a,
+    [data-testid="stSidebar"] span:not([class*="st"]),
+    [data-testid="stSidebar"] div:not([class*="stButton"]):not([class*="stAlert"]),
     [data-testid="stSidebar"] h1,
     [data-testid="stSidebar"] h2,
     [data-testid="stSidebar"] h3,
-    [data-testid="stSidebar"] h4 {
-        color: var(--text-color) !important;
+    [data-testid="stSidebar"] h4,
+    [data-testid="stSidebar"] li,
+    [data-testid="stSidebar"] a,
+    [data-testid="stSidebar"] strong,
+    [data-testid="stSidebar"] em,
+    [data-testid="stSidebar"] code,
+    [data-testid="stSidebar"] pre,
+    [data-testid="stSidebar"] .stMarkdown,
+    [data-testid="stSidebar"] .stText,
+    [data-testid="stSidebar"] .element-container {
+        color: #2c3e50 !important;
+    }
+    
+    /* Ensure Streamlit alert boxes in sidebar have visible text */
+    [data-testid="stSidebar"] .stAlert p,
+    [data-testid="stSidebar"] .stAlert span,
+    [data-testid="stSidebar"] .stAlert div {
+        color: inherit !important;
+    }
+    
+    /* Fix for mobile sidebar transparency issue */
+    @media (max-width: 768px) {
+        [data-testid="stSidebar"] {
+            background-color: #f8f9fa !important;
+            opacity: 1 !important;
+            color: #2c3e50 !important;
+        }
+        
+        [data-testid="stSidebar"] > div:first-child {
+            background-color: #f8f9fa !important;
+            opacity: 1 !important;
+        }
+        
+        /* Ensure sidebar content is visible */
+        [data-testid="stSidebar"] * {
+            opacity: 1 !important;
+        }
+        
+        /* Ensure all text elements remain visible on mobile */
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] span,
+        [data-testid="stSidebar"] div,
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3,
+        [data-testid="stSidebar"] h4,
+        [data-testid="stSidebar"] li,
+        [data-testid="stSidebar"] a,
+        [data-testid="stSidebar"] strong,
+        [data-testid="stSidebar"] em,
+        [data-testid="stSidebar"] code,
+        [data-testid="stSidebar"] pre {
+            color: #2c3e50 !important;
+        }
     }
     
     /* Info boxes */
